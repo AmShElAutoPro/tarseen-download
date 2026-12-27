@@ -60,7 +60,7 @@ const verPage=()=>{const x=G.ver,[a]=G.vers,f=G.feat,
  part=(k,s)=>a[k]?.length?`<div><h3>${ic(s)}${x[k]}</h3><ul>${a[k].map(t=>`<li>${t}</li>`).join('')}</ul></div>`:'',news=part('new','light')+part('fixed','tick'),
  open=DEV.some(d=>a.files[d]?.url);
  main.innerHTML=`<section class="band get one"><div><h1 tabindex="-1">${x.title}</h1><p>${x.lead}</p><p class="meta">${x.name} · ${a.date} · ${a.forT.replace(/[.۔]$/,'')}</p>${open?`<div class="btns">${DEV.map(d=>a.files[d]?.url?`<a class="btn" href="${a.files[d].url}">${ic('download')}${G.get[d]} · <bdi>${a.files[d].mb} MB</bdi></a>`:`<span class="btn off" role="note">${G.get[d]}: ${x.notyet}</span>`).join('')}</div>`:`<div class="btns"><span class="btn off" role="note">${G.get.soon}</span></div>`}<p class="hows">${DEV.map(d=>`<a href="#${lang}-get_${d}">${G.get.how}: ${G.get[d]}</a>`).join(' · ')}</p></div></section>
-${news?`<section class="band"><div class="rel">${news}</div></section>`:''}
+${news?`<section class="band"><div class="rel">${news}</div><p class="wide upd">${x.update}</p></section>`:''}
 <section class="band ways"><div class="rel in">${f.inside.map(([y,n,l])=>`<div><h2>${ic(y)}${n}</h2><ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('')}</div></section>
 <section class="band"><h2>${x.known}</h2><ul class="kn">${a.known.map(t=>`<li>${t}</li>`).join('')}</ul><p class="wide">${x.report}</p><a class="btn" href="mailto:${G.mail}" dir="ltr">${G.mail}</a></section>`};
 const teachPage=()=>{const x=G.teach;main.innerHTML=`<section class="band get one"><div><h1 tabindex="-1">${G.get.invited}</h1><p>${x.in}</p></div></section>
@@ -87,7 +87,7 @@ const showPage=(a,b)=>{const w=G.who.find(x=>x[0]===a);if(w&&G.tours[b]){tourPag
 addEventListener('keydown',e=>run?.key(e));
 const go=async()=>{const me=++turn,m=/^#(en|sv|ur|ar)(-pc)?(?:-(\w+))?$/.exec(location.hash),b=(navigator.languages||[]).map(x=>x.slice(0,2)).find(x=>LANGS.includes(x));
  const l=m?.[1]||keep.get('lang')||b||'en';
- try{guides[l]??=await fetch(`guide-${l}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})}catch{main.innerHTML='<p class="msg">The guide could not be loaded. Check your internet and open the page again.</p>';return}
+ try{guides[l]??=await fetch(`guide-${l}.json?v=55`).then(r=>{if(!r.ok)throw 0;return r.json()})}catch{main.innerHTML='<p class="msg">The guide could not be loaded. Check your internet and open the page again.</p>';return}
  if(me!==turn)return;run?.end();run=null;lang=l;G=guides[l];keep.set('lang',l);
  const id=m?.[3],get=/^get_(\w+)$/.exec(id)?.[1],sh=/^show(?:_([a-z]+))?(?:_([a-z]+))?$/.exec(id);
  kind??=keep.get('kind')==='pc'||(!keep.get('kind')&&/Windows|Macintosh/.test(navigator.userAgent))?'pc':'android';if(id&&!get&&!sh&&id!=='invited'&&id!=='versions')kind=m[2]?'pc':'android';
