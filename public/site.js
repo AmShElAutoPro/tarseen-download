@@ -87,7 +87,7 @@ const showPage=(a,b)=>{const w=G.who.find(x=>x[0]===a);if(w&&G.tours[b]){tourPag
 addEventListener('keydown',e=>run?.key(e));
 const go=async()=>{const me=++turn,m=/^#(en|sv|ur|ar)(-pc)?(?:-(\w+))?$/.exec(location.hash),b=(navigator.languages||[]).map(x=>x.slice(0,2)).find(x=>LANGS.includes(x));
  const l=m?.[1]||keep.get('lang')||b||'en';
- try{guides[l]??=await fetch(`guide-${l}.json?v=112c`).then(r=>{if(!r.ok)throw 0;return r.json()})}catch{main.innerHTML='<p class="msg">The guide could not be loaded. Check your internet and open the page again.</p>';return}
+ try{guides[l]??=await fetch(`guide-${l}.json?v=112d`).then(r=>{if(!r.ok)throw 0;return r.json()})}catch{main.innerHTML='<p class="msg">The guide could not be loaded. Check your internet and open the page again.</p>';return}
  if(me!==turn)return;run?.end();run=null;lang=l;G=guides[l];keep.set('lang',l);
  const id=m?.[3],get=/^get_(\w+)$/.exec(id)?.[1],sh=/^show(?:_([a-z]+))?(?:_([a-z]+))?$/.exec(id);
  kind??=keep.get('kind')==='pc'||(!keep.get('kind')&&/Windows|Macintosh/.test(navigator.userAgent))?'pc':'android';if(id&&!get&&!sh&&id!=='invited'&&id!=='versions')kind=m[2]?'pc':'android';
